@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Marisa 💖</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .page {
+      display: none;
+      height: 100vh;
+      width: 100%;
+      text-align: center;
+      padding: 40px;
+      box-sizing: border-box;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    .active {
+      display: flex;
+    }
+
+    h1 {
+      color: #ff4d6d;
+      font-size: 2.3rem;
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: 1.25rem;
+      max-width: 650px;
+      min-height: 1.6em;
+      margin: 15px auto;
+    }
+
+    img {
+      max-width: 320px;
+      border-radius: 20px;
+      margin-top: 20px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    }
+
+    button {
+      margin-top: 30px;
+      padding: 14px 36px;
+      font-size: 1.1rem;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .next, .yes {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    .no {
+      background: #ccc;
+    }
+
+    button:hover {
+      transform: scale(1.07);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 🎵 MUSIC -->
+  <audio id="music" loop>
+    <source src="you-don-toliver.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- PAGE 1 -->
+  <div class="page active" id="page1">
+    <h1>Marisa Kruppa 💕</h1>
+    <p class="type" data-text="I love you so much. From the day I met you up until now I feel so fulfilled and so full of love. I feel as if I am lovesick for you. Thank you for coming into my life and showing me what healthy, true, actual love is. I'm still so caught by surprise to this day that it was so easy for me to fall for you but I wouldn't have it any other way."></p>
+    <button class="next" onclick="goToPage(2)">Next 💌</button>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="page" id="page2">
+    <h1>I Love…</h1>
+    <p class="type" data-text="the way you make me feel. You are my constant motivation to be a better version of myself everyday even when my actions sometimes don't reflect it. You give me hope and satisfaction. You bring butterflies to my stomach. You are the constant reminder of why I need to be successful one day. You are my favorite person in the whole entire world even when I annoy tf out of you. I still think back to the moments we first met in London and the massive high you and I were both on. I can't wait to experience more life with you because I really do love you so so much. From London, to Marbella, to Dubai, to eventually New York, you will always be mine regardless of where you are. I love you my short little German Queen. Thank you for being YOU!"></p>
+    <button class="next" onclick="goToPage(3)">Next 💕</button>
+  </div>
+
+  <!-- PAGE 3 -->
+  <div class="page" id="page3">
+    <h1>December 6th 2025</h1>
+    <p class="type" data-text="is the day I officially called you my girlfriend. November 5th 2025 is the day you realized you love me. October 25th 2025 is the day we had our first getaway. I could go on and on about all the memorable dates we had but let me not. Instead, I hope to make countless, endless memories with you with thousands of more dates to add to our memories. I love you Marisa Kruppa. You are mine and I could cry just thinking about how much love I have for you."></p>
+    <button class="next" onclick="goToPage(4)">Next 💖</button>
+  </div>
+
+  <!-- PAGE 4 -->
+  <div class="page" id="page4">
+    <h1>Us 💞</h1>
+    <p class="type" data-text="Every moment with you is my favorite."></p>
+    <img src="US.JPG">
+    <button class="next" onclick="goToPage(5)">Next ❤️</button>
+  </div>
+
+  <!-- PAGE 5 -->
+  <div class="page" id="page5">
+    <h1>Will You Be My Valentine? 💘</h1>
+    <div id="buttons">
+      <button class="yes" onclick="yesClicked()">Yes 💕</button>
+      <button class="no" onclick="noClicked()">No 😅</button>
+    </div>
+  </div>
+
+  <script>
+    let musicStarted = false;
+
+    function startMusic() {
+      if (!musicStarted) {
+        const music = document.getElementById("music");
+        music.play().catch(() => {});
+        musicStarted = true;
+      }
+    }
+
+    function goToPage(num) {
+      startMusic();
+
+      document.querySelectorAll('.page').forEach(p => {
+        p.classList.remove('active');
+      });
+
+      const page = document.getElementById(`page${num}`);
+      page.classList.add('active');
+
+      runTypewriter(page);
+    }
+
+    function runTypewriter(page) {
+      const elements = page.querySelectorAll('.type');
+
+      elements.forEach(el => {
+        const text = el.dataset.text;
+        el.textContent = "";
+        let i = 0;
+
+        const interval = setInterval(() => {
+          el.textContent += text.charAt(i);
+          i++;
+          if (i >= text.length) clearInterval(interval);
+        }, 40);
+      });
+    }
+
+    runTypewriter(document.getElementById("page1"));
+
+    function yesClicked() {
+      document.body.innerHTML = `
+        <div style="
+          height:100vh;
+          display:flex;
+          flex-direction:column;
+          justify-content:center;
+          align-items:center;
+          text-align:center;
+          background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+          font-family:'Poppins', sans-serif;
+        ">
+          <h1 style="color:#ff4d6d;">Congrats 💍</h1>
+          <p>You are now officially my Valentine.</p>
+          <p>No refunds. No returns. You are officially stuck with the biggest ragebaiter you've ever met.</p>
+          <p>I love you forever, Marisa ❤️</p>
+        </div>
+      `;
+    }
+
+    function noClicked() {
+      document.getElementById("buttons").innerHTML = `
+        <button class="yes" onclick="yesClicked()">Yes 💕</button>
+        <button class="yes" onclick="yesClicked()">Yes 😌</button>
+      `;
+    }
+  </script>
+
+</body>
+</html>
